@@ -13,10 +13,11 @@ public class Main {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             serverSocket.setReuseAddress(true);
 
+            StoreHandler storeHandler = new StoreHandler();
             while (true) {
                 Socket clientSocket = serverSocket.accept();
 
-                ClientHandler clientHandler = new ClientHandler(clientSocket);
+                ClientHandler clientHandler = new ClientHandler(clientSocket, storeHandler);
                 clientHandler.handleClientRequest();
             }
 

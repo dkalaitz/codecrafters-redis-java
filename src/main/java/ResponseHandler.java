@@ -6,12 +6,14 @@ public class ResponseHandler {
 
     private static final String PING_RESPONSE = "+PONG\r\n";
 
-    public static byte[] getResponse(byte[] request) {
+    public static byte[] getResponse(byte[] request, StoreHandler storeHandler) {
         List<String> arguments = parseRequest(request);
         String command = arguments.getFirst().toLowerCase(Locale.ROOT);
         return switch (command) {
             case "ping" -> PING_RESPONSE.getBytes();
             case "echo" -> encodeBulkString(arguments.get(1));
+            case "get" -> getCommand(storeHandler, arguments.get(1));
+            case "set" -> setCommand(storeHandler, arguments.get(1), arguments.get(2));
             default -> throw new IllegalStateException("Unexpected value: " + command);
         };
     }
@@ -35,6 +37,20 @@ public class ResponseHandler {
         String response = "$" + bytes.length + "\r\n" + value + "\r\n";
 
         return response.getBytes();
+    }
+
+    private static byte[] getCommand(StoreHandler storeHandler, String key) {
+        String value = storeHandler.get(key);
+
+        if (value == null)
+            return "$-1\r\n".getBytes();
+
+        return encodeBulkString(value);
+    }
+
+    private static byte[] setCommand(StoreHandler storeHandler, String key, String value) {
+        storeHandler.set(key, value);
+        return "+OK\r\n".getBytes();
     }
 
 }
