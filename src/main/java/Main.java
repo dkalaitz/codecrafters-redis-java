@@ -18,7 +18,7 @@ public class Main {
           serverSocket.setReuseAddress(true);
           // Wait for connection from client.
           clientSocket = serverSocket.accept();
-          String pingResponse =  "+PONG\\r\\n";
+          String pingResponse =  "+PONG\r\n";
           clientSocket.getOutputStream().write(pingResponse.getBytes());
 
         } catch (IOException e) {
