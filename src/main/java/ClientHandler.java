@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.Socket;
+import java.util.Arrays;
 
 public class ClientHandler implements Runnable {
 
@@ -23,7 +24,8 @@ public class ClientHandler implements Runnable {
             byte[] buffer = new byte[1024];
             int bytesRead;
             while ((bytesRead = inputStream.read(buffer)) != -1) {
-                byte[] response = ResponseHandler.getResponse(buffer);
+                byte[] request = Arrays.copyOf(buffer, bytesRead);
+                byte[] response = ResponseHandler.getResponse(request);
                 clientSocket.getOutputStream().write(response);
             }
         } catch (IOException e) {
