@@ -4,7 +4,6 @@ import java.net.Socket;
 
 public class ClientHandler implements Runnable {
 
-    private static final String PING_RESPONSE = "+PONG\r\n";
 
     private final Socket clientSocket;
 
@@ -24,7 +23,8 @@ public class ClientHandler implements Runnable {
             byte[] buffer = new byte[1024];
             int bytesRead;
             while ((bytesRead = inputStream.read(buffer)) != -1) {
-                clientSocket.getOutputStream().write(PING_RESPONSE.getBytes());
+                byte[] response = ResponseHandler.getResponse(buffer);
+                clientSocket.getOutputStream().write(response);
             }
         } catch (IOException e) {
             e.printStackTrace();
