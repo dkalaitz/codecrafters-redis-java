@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 
@@ -17,6 +18,9 @@ public class Main {
           serverSocket.setReuseAddress(true);
           // Wait for connection from client.
           clientSocket = serverSocket.accept();
+          String pingResponse =  "+PONG\\r\\n";
+          clientSocket.getOutputStream().write(pingResponse.getBytes());
+
         } catch (IOException e) {
           System.out.println("IOException: " + e.getMessage());
         } finally {
