@@ -19,7 +19,9 @@ public class Main {
           // Wait for connection from client.
           clientSocket = serverSocket.accept();
           String pingResponse =  "+PONG\r\n";
-          clientSocket.getOutputStream().write(pingResponse.getBytes());
+          while (clientSocket.getInputStream().read() != -1) {
+              clientSocket.getOutputStream().write(pingResponse.getBytes());
+          }
 
         } catch (IOException e) {
           System.out.println("IOException: " + e.getMessage());
