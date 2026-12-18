@@ -13,7 +13,7 @@ public class ResponseHandler {
             case "ping" -> PING_RESPONSE.getBytes();
             case "echo" -> encodeBulkString(arguments.get(1));
             case "get" -> getCommand(storeHandler, arguments.get(1));
-            case "set" -> setCommand(storeHandler, arguments.get(1), arguments.get(2));
+            case "set" -> setCommand(storeHandler, arguments.subList(1, arguments.size()));
             default -> throw new IllegalStateException("Unexpected value: " + command);
         };
     }
@@ -48,8 +48,8 @@ public class ResponseHandler {
         return encodeBulkString(value);
     }
 
-    private static byte[] setCommand(StoreHandler storeHandler, String key, String value) {
-        storeHandler.set(key, value);
+    private static byte[] setCommand(StoreHandler storeHandler, List<String> arguments) {
+        storeHandler.set(arguments.getFirst(), arguments.get(1), Long.parseLong(arguments.get(3)));
         return "+OK\r\n".getBytes();
     }
 
