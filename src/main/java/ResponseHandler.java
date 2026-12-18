@@ -49,6 +49,9 @@ public class ResponseHandler {
     }
 
     private static byte[] setCommand(StoreHandler storeHandler, List<String> arguments) {
+        for  (String argument : arguments) {
+            System.out.println(argument + "\n");
+        }
         storeHandler.set(arguments.getFirst(), arguments.get(1), Long.parseLong(arguments.get(3)));
         return "+OK\r\n".getBytes();
     }
