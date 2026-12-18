@@ -26,6 +26,6 @@ public class StoreHandler {
     }
 
     private boolean keyExpired(String key) {
-        return store.get(key).getExpiryTime() <= System.currentTimeMillis();
+        return store.get(key).getExpiryTime() != null && store.get(key).getExpiryTime() <= System.currentTimeMillis();
     }
 }
